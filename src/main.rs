@@ -1,14 +1,57 @@
 #![forbid(unsafe_code)]
-use clap::{Parser, Subcommand};
-#[derive(Parser)]
-#[command(name = "sigmaos-gpui", about = "GPUI GPU-accelerated Rust UI framework integration for SigmaOS")]
-struct Cli { #[command(subcommand)] cmd: Commands }
-#[derive(Subcommand)]
-enum Commands { List, Status }
+//! sigmaos-gpui — GPUI framework for SigmaOS.
+
+use std::env;
+use std::path::PathBuf;
+use std::process::{exit, Command};
+
+const CANDIDATES: &[&str] = &["gpui"];
+
+fn which(prog: &str) -> Option<PathBuf> {
+    for dir in env::split_paths(&env::var_os("PATH")?) {
+        let cand = dir.join(prog);
+        if cand.is_file() { return Some(cand); }
+    }
+    None
+}
+
+fn pick() -> Option<PathBuf> { CANDIDATES.iter().find_map(|c| which(c)) }
+
+fn usage() -> ! {
+    eprintln!("usage: sigmaos-gpui <command> [args]");
+    eprintln!("commands:");
+    eprintln!("  list      candidate applications and install status");
+    eprintln!("  launch    launch first available app (args after -- pass through)");
+    eprintln!("  status    detection status");
+    exit(2);
+}
+
 fn main() {
-    let cli = Cli::parse();
-    match cli.cmd {
-        Commands::List   => println!("sigmaos-gpui: no entries configured."),
-        Commands::Status => println!("sigmaos-gpui: ready."),
+    let args: Vec<String> = env::args().skip(1).collect();
+    if args.is_empty() { usage(); }
+    match args[0].as_str() {
+        "list" => {
+            for c in CANDIDATES {
+                match which(c) {
+                    Some(p) => println!("  = {c} ({})", p.display()),
+                    None => println!("  - {c}"),
+                }
+            }
+        }
+        "status" => match pick() {
+            Some(p) => println!("sigmaos-gpui: ready — {}", p.display()),
+            None => { eprintln!("sigmaos-gpui: no backing application found; install one of: {}", CANDIDATES.join(", ")); exit(1); }
+        },
+        "launch" => {
+            let rest: Vec<String> = args.iter().skip_while(|a| a.as_str() != "--").skip(1).cloned().collect();
+            match pick() {
+                Some(p) => match Command::new(&p).args(&rest).status() {
+                    Ok(s) => exit(s.code().unwrap_or(1)),
+                    Err(e) => { eprintln!("sigmaos-gpui: failed to launch {}: {e}", p.display()); exit(1); }
+                },
+                None => { eprintln!("sigmaos-gpui: no backing application found"); exit(1); }
+            }
+        }
+        other => { eprintln!("sigmaos-gpui: unknown command: {other}"); usage(); }
     }
 }
