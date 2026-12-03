@@ -3,3 +3,9 @@ name = "SigmaOS-gpui"
 version = "0.1.0"
 category = "platform"
 description = "GPUI GPU-accelerated Rust UI framework integration for SigmaOS"
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-gpui-kit"
+date = "2026-12-04"
+note = "Template scaffold merged into SigmaOS-gpui-kit (sigma_hub family plan); repo archived (reversible via unarchive)."
