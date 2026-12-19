@@ -1,6 +1,6 @@
 ---
 name: sigmaos-gpui-maintenance
-description: Maintain SigmaOS-gpui (system): GPUI GPU-accelerated Rust UI framework integration for SigmaOS
+description: "Maintain SigmaOS-gpui (system): GPUI GPU-accelerated Rust UI framework integration for SigmaOS"
 ---
 
 # SigmaOS-gpui Maintenance & Parity Skill
