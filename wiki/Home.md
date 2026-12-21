@@ -4,7 +4,7 @@ GPUI GPU-accelerated Rust UI framework integration for SigmaOS
 
 ## Overview
 
-`SigmaOS-gpui` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-gpui` — GPUI GPU-accelerated Rust UI framework integration for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
