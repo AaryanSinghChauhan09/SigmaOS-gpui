@@ -9,3 +9,6 @@ status = "consolidated"
 into = "SigmaOS-gpui-kit"
 date = "2026-12-04"
 note = "Template scaffold merged into SigmaOS-gpui-kit (sigma_hub family plan); repo archived (reversible via unarchive)."
+
+[maturity]
+status = "implemented"
